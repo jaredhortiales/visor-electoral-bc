@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Visor Electoral – Baja California</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+        name="description"
+        content="Visor electoral de Baja California con secciones, distritos, colonias y cartografía de apoyo para planeación política y operativa."
+    />
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --bg-soft: #020617;
+            --accent: #f97316;
+            --accent-soft: #fed7aa;
+            --border: #1f2937;
+            --text: #f9fafb;
+            --text-soft: #9ca3af;
+            --card: #020617;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background: radial-gradient(circle at top, #111827, #020617 45%, #000 100%);
+            color: var(--text);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER + NAV */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(
+                to right,
+                rgba(15, 23, 42, 0.97),
+                rgba(3, 7, 18, 0.97)
+            );
+            border-bottom: 1px solid #111827;
+        }
+
+        .nav {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.7rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .nav-title {
+            font-size: 0.95rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-soft);
+        }
+
+        .nav-subtitle {
+            font-size: 0.72rem;
+            color: var(--text-soft);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-menu a {
+            padding: 0.3rem 0.6rem;
+            border-radius: 999px;
+            transition: background 0.15s, color 0.15s, transform 0.1s;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        /* LAYOUT PRINCIPAL */
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1.25rem 1rem 2.5rem;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        /* HERO / INTRO */
+        #inicio {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(260px, 1.1fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-highlight {
+            color: var(--accent-soft);
+        }
+
+        .hero-text {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            line-height: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid #1f2937;
+            color: var(--accent-soft);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .btn {
+            font-size: 0.8rem;
+            border-radius: 999px;
+            padding: 0.5rem 0.95rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.15s, color 0.15s, border-color 0.15s,
+                transform 0.08s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: #fb923c;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: #374151;
+            color: var(--text-soft);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-soft);
+            color: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at top left, #1f2937, #020617 70%);
+            border-radius: 0.85rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid #1f2937;
+            font-size: 0.8rem;
+        }
+
+        .hero-card h3 {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card p {
+            color: var(--text-soft);
+            line-height: 1.35rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-list {
+            margin-top: 0.35rem;
+            margin-left: 1.1rem;
+        }
+
+        .hero-list li {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            line-height: 1.35rem;
+        }
+
+        /* VISOR + PANEL LATERAL */
+        #visor {
+            border-radius: 0.9rem;
+            padding: 1rem;
+            background: radial-gradient(circle at top, #020617, #000 75%);
+            border: 1px solid #111827;
+        }
+
+        .visor-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(260px, 1.1fr);
+            gap: 1rem;
+        }
+
+        .visor-map-wrapper {
+            background: #020617;
+            border-radius: 0.7rem;
+            border: 1px solid #111827;
+            overflow: hidden;
+            min-height: 380px;
+        }
+
+        .visor-map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .visor-side {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 0.7rem;
+            border: 1px solid #111827;
+            padding: 0.85rem 0.9rem;
+            font-size: 0.8rem;
+        }
+
+        .visor-side h2 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .visor-side p {
+            color: var(--text-soft);
+            line-height: 1.3rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .badge-soft {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #1f2937;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-soft);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.7rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 0.25rem;
+            color: var(--text-soft);
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 0.4rem 0.45rem;
+            border-radius: 0.5rem;
+            border: 1px solid #1f2937;
+            background: #020617;
+            color: var(--text);
+            font-size: 0.8rem;
+        }
+
+        select:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .visor-note {
+            font-size: 0.7rem;
+            color: var(--text-soft);
+            margin-top: 0.4rem;
+        }
+
+        /* INDICADORES / METODOLOGÍA */
+        #indicadores,
+        #metodologia {
+            background: rgba(15, 23, 42, 0.92);
+            border-radius: 0.9rem;
+            border: 1px solid #111827;
+            padding: 1rem 1rem 1.1rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-text {
+            font-size: 0.86rem;
+            color: var(--text-soft);
+            line-height: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.4rem;
+        }
+
+        .kpi-card {
+            background: #020617;
+            border: 1px solid #111827;
+            border-radius: 0.7rem;
+            padding: 0.7rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .kpi-label {
+            color: var(--text-soft);
+            margin-bottom: 0.35rem;
+        }
+
+        .kpi-value {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .kpi-footnote {
+            margin-top: 0.3rem;
+            font-size: 0.7rem;
+            color: var(--text-soft);
+        }
+
+        /* DESCARGAS */
+        #descargas {
+            font-size: 0.84rem;
+            color: var(--text-soft);
+            line-height: 1.4rem;
+        }
+
+        .download-list {
+            margin-top: 0.35rem;
+            margin-left: 1.1rem;
+        }
+
+        .download-list li {
+            margin-bottom: 0.3rem;
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            #inicio {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                order: -1;
+            }
+
+            .visor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none; /* puedes mejorar esto con un menú móvil si quieres */
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <div class="nav-brand">
+            <span class="nav-title">Visor Electoral Baja California</span>
+            <span class="nav-subtitle">
+                Secciones · Distritos · Colonias · Apoyo a la planeación política
+            </span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#visor">Visor</a>
+            <a href="#indicadores">Indicadores</a>
+            <a href="#metodologia">Metodología</a>
+            <a href="#descargas">Descargas</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- INTRO / HERO -->
+    <section id="inicio">
+        <div>
+            <h1 class="hero-title">
+                Plataforma de consulta
+                <span class="hero-highlight">electoral–territorial</span>
+                para Baja California
+            </h1>
+            <p class="hero-text">
+                Este visor integra la cartografía electoral del estado con el objetivo
+                de facilitar el análisis de secciones, distritos, colonias y elementos
+                urbanos relevantes. Sirve como herramienta de referencia para equipos de
+                estrategia, operación territorial y análisis de resultados.
+            </p>
+            <div class="hero-tags">
+                <span class="tag">Cartografía electoral</span>
+                <span class="tag">GitHub Pages</span>
+                <span class="tag">QGIS · qgis2web</span>
+            </div>
+            <div class="hero-actions">
+                <a href="#visor" class="btn btn-primary">
+                    Ver visor interactivo
+                </a>
+                <a href="#metodologia" class="btn btn-outline">
+                    Metodología y fuentes
+                </a>
+            </div>
+        </div>
+
+        <aside class="hero-card">
+            <h3>Ámbito territorial y niveles de análisis</h3>
+            <p>
+                El visor presenta la delimitación oficial de Baja California, con
+                énfasis en:
+            </p>
+            <ul class="hero-list">
+                <li>Secciones electorales como unidad básica de análisis.</li>
+                <li>Distritos locales y federales para la representación política.</li>
+                <li>Colonias, manzanas y red vial como apoyo logístico.</li>
+            </ul>
+            <p style="margin-top:0.4rem;">
+                La visualización es compatible con navegadores modernos y puede
+                integrarse posteriormente a sistemas internos de información.
+            </p>
+        </aside>
+    </section>
+
+    <!-- VISOR PRINCIPAL -->
+    <section id="visor">
+        <div class="visor-grid">
+            <div class="visor-map-wrapper">
+                <!-- AQUÍ VA TU MAPA PUBLICADO EN GITHUB PAGES -->
+                <iframe
+                    src="https://jaredhortiales.github.io/mapa-baja-california/"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa electoral interactivo de Baja California">
+                </iframe>
+            </div>
+
+            <aside class="visor-side">
+                <span class="badge-soft">
+                    Estado: Baja California · México
+                </span>
+                <h2>Panel de consulta rápida</h2>
+                <p>
+                    Utiliza el mapa para explorar secciones, distritos y colonias.
+                    Este panel está pensado como guía para la lectura territorial y
+                    para estructurar consultas típicas del trabajo electoral.
+                </p>
+
+                <div class="form-group">
+                    <label for="filtro-ambito">Ámbito de interés</label>
+                    <select id="filtro-ambito">
+                        <option value="seccion">Sección electoral</option>
+                        <option value="distrito_local">Distrito local</option>
+                        <option value="distrito_federal">Distrito federal</option>
+                        <option value="colonia">Colonia / asentamiento</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filtro-identificador">Número o nombre</label>
+                    <input
+                        type="text"
+                        id="filtro-identificador"
+                        placeholder="Ej. Sección 1234, Distrito 05, Col. Libertad"
+                    />
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    onclick="alert('Esta versión es solo interfaz. El filtro se conectará al visor en una fase posterior.')"
+                >
+                    Simular búsqueda
+                </button>
+
+                <p class="visor-note">
+                    Nota: en esta versión, el filtro funciona como demostración de
+                    interfaz. La búsqueda podrá vincularse al visor mediante
+                    integración con la cartografía cuando se definan los requisitos
+                    técnicos de consulta (API, atributos clave, etc.).
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- INDICADORES -->
+    <section id="indicadores">
+        <h2 class="section-title">Indicadores de referencia</h2>
+        <p class="section-text">
+            A continuación se muestran indicadores de ejemplo que pueden vincularse
+            posteriormente a bases de datos electorales o demográficas. Por ahora se
+            presentan como estructura de referencia para el equipo de trabajo.
+        </p>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Secciones electorales</div>
+                <div class="kpi-value">—</div>
+                <div class="kpi-footnote">
+                    Valor pendiente de vincular a la base definitiva.
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Distritos locales</div>
+                <div class="kpi-value">—</div>
+                <div class="kpi-footnote">
+                    Puede configurarse por redistritación vigente.
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Distritos federales</div>
+                <div class="kpi-value">—</div>
+                <div class="kpi-footnote">
+                    Integrable a datos oficiales del INE.
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Colonias / asentamientos</div>
+                <div class="kpi-value">—</div>
+                <div class="kpi-footnote">
+                    Requiere definición de fuente base (INEGI / catastro municipal).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGÍA -->
+    <section id="metodologia">
+        <h2 class="section-title">Metodología y construcción del visor</h2>
+        <p class="section-text">
+            El visor se construye a partir de información geográfica procesada en QGIS.
+            La cartografía se exporta a formato web mediante el complemento
+            <strong>qgis2web</strong>, generando un mapa interactivo con
+            <strong>Leaflet</strong>. Posteriormente, los archivos HTML, CSS y
+            JavaScript se publican en <strong>GitHub Pages</strong>, lo que permite
+            disponer de un visor ligero y accesible desde cualquier navegador.
+        </p>
+        <p class="section-text">
+            La lógica recomendada para las siguientes fases consiste en vincular la
+            cartografía con bases de datos electorales (resultados, participación,
+            estructuras, etc.) a través de campos clave, como el número de sección o
+            el identificador de distrito. De esta manera el visor se convierte en una
+            herramienta integral de análisis territorial.
+        </p>
+    </section>
+
+    <!-- DESCARGAS / CONTACTO -->
+    <section id="descargas">
+        <h2 class="section-title">Descargas y próximos pasos</h2>
+        <p>
+            Esta sección puede alojar vínculos a documentos de trabajo, reportes en
+            PDF o bases de datos asociadas al visor. Por ahora se propone la siguiente
+            estructura:
+        </p>
+        <ul class="download-list">
+            <li>Documento metodológico del visor electoral (PDF).</li>
+            <li>Fichas técnicas por distrito o sección (PDF / Excel).</li>
+            <li>Enlaces a bases de datos públicas oficiales (INE, INEGI, etc.).</li>
+        </ul>
+        <p style="margin-top:0.6rem;">
+            Una vez que el equipo valide el diseño y la estructura, se pueden añadir
+            formularios de contacto, autenticación para uso interno o módulos
+            adicionales de análisis.
+        </p>
+
+        <footer>
+            Visor electoral de Baja California – versión de trabajo para uso interno.
+            Despliegue web mediante GitHub Pages.
+        </footer>
+    </section>
+</main>
+</body>
+</html>
